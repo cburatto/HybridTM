@@ -19,6 +19,14 @@ export interface SegmentMetadata {
     segmentIndex?: number;
     segmentCount?: number;
     segmentKey?: string;
+    // Paragraph membership: lets sentence-granular entries be aggregated back into their
+    // paragraph at retrieval time (e.g. for richer context when grounding AI translation),
+    // without changing reuse-oriented sentence matching. Source-agnostic: for XLIFF a unit
+    // naturally maps to a paragraph, but TMX and other sources can set these explicitly.
+    // Carried inside the serialized segment metadata, so this is fully backward compatible
+    // (existing databases need no schema migration).
+    paragraphId?: string;
+    paragraphSegmentCount?: number;
 }
 
 export interface EntryMetadata {
